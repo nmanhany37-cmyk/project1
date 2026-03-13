@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Cover Designer - Book Platform</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.cover {
+    width: 350px;
+    height: 500px;
+    background: #333;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+.cover h2 { font-size: 1.8rem; margin: 0; }
+.cover p { font-size: 1.2rem; margin: 5px 0 0 0; }
+textarea { resize:none; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">📚 Book Platform</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="designer.html">Cover Designer</a></li>
+        <li class="nav-item"><a class="nav-link" href="ai.html">AI Assistant</a></li>
+        <li class="nav-item"><a class="nav-link" href="library.html">Library</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="row">
+    <!-- Cover Designer -->
+    <div class="col-md-4 mb-4">
+      <h4>Design Your Cover</h4>
+      <input type="text" id="titleInput" class="form-control mb-2" placeholder="Book Title">
+      <input type="text" id="authorInput" class="form-control mb-2" placeholder="Author Name">
+      <label>Background Color</label>
+      <input type="color" id="bgColor" class="form-control form-control-color mb-2">
+      <label>Text Color</label>
+      <input type="color" id="textColor" class="form-control form-control-color mb-2">
+      <label>Background Image</label>
+      <input type="file" id="bgImage" class="form-control mb-2" accept="image/*">
+      <button class="btn btn-primary w-100 mt-2" id="updateBtn">Update Cover</button>
+      
+      <hr>
+      <!-- Manual Book Writing -->
+      <h5 class="mt-3">Write Book Manually</h5>
+      <textarea id="manualContent" rows="6" class="form-control mb-2" placeholder="Type your book content here..."></textarea>
+      <button class="btn btn-success w-100" id="addManualBtn">Add Book to Library</button>
+    </div>
+
+    <!-- Cover Preview -->
+    <div class="col-md-8 text-center">
+      <div id="cover" class="cover">
+        <h2 id="title">Book Title</h2>
+        <p id="author">Author Name</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Cover Designer Logic
+const titleEl = document.getElementById("title")
+const authorEl = document.getElementById("author")
+const coverEl = document.getElementById("cover")
+const titleInput = document.getElementById("titleInput")
+const authorInput = document.getElementById("authorInput")
+const bgColor = document.getElementById("bgColor")
+const textColor = document.getElementById("textColor")
+const bgImage = document.getElementById("bgImage")
+const updateBtn = document.getElementById("updateBtn")
+const manualContent = document.getElementById("manualContent")
+const addManualBtn = document.getElementById("addManualBtn")
+
+updateBtn.addEventListener("click", () => {
+    titleEl.innerText = titleInput.value || "Book Title"
+    authorEl.innerText = authorInput.value || "Author Name"
+    coverEl.style.backgroundColor = bgColor.value || "#333"
+    titleEl.style.color = textColor.value || "white"
+    authorEl.style.color = textColor.value || "white"
+    
+    if(bgImage.files.length > 0){
+        const reader = new FileReader()
+        reader.onload = function(e){
+            coverEl.style.backgroundImage = `url('${e.target.result}')`
+        }
+        reader.readAsDataURL(bgImage.files[0])
+    } else {
+        coverEl.style.backgroundImage = ""
+    }
+})
+
+// Add Manual Book to Library
+addManualBtn.addEventListener("click", () => {
+    const book = {
+        title: titleInput.value || "Book Title",
+        author: authorInput.value || "Author Name",
+        content: manualContent.value || ""
+    };
+
+    // Get existing library from localStorage
+    let library = JSON.parse(localStorage.getItem("library")) || [];
+    library.push(book);
+
+    // Save updated library
+    localStorage.setItem("library", JSON.stringify(library));
+
+    // Clear textarea
+    manualContent.value = "";
+
+    // Go to Library page
+    window.location.href = "library.html";
+})
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

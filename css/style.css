@@ -1,0 +1,38 @@
+/* Background جميل للموقع */
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    padding: 20px;
+}
+
+/* Inputs و Textarea */
+input,textarea{
+    display:block;
+    margin:10px 0;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+/* الأزرار */
+button, .btn{
+    cursor:pointer;
+    border-radius:6px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* تأثير Hover على الأزرار */
+button:hover, .btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Cards للكتب */
+.card{
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}

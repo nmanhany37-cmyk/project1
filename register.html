@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Register - Book Platform</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">📚 Book Platform</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="ai.html">AI Assistant</a></li>
+        <li class="nav-item"><a class="nav-link" href="library.html">Library</a></li>
+        <li class="nav-item"><a class="nav-link active" href="register.html">Register</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <h2 class="text-center mb-4">Create Account</h2>
+      <input type="text" id="username" class="form-control mb-2" placeholder="Username">
+      <input type="password" id="password" class="form-control mb-2" placeholder="Password">
+      <input type="number" id="age" class="form-control mb-2" placeholder="Age">
+      <select id="gender" class="form-control mb-2">
+        <option value="">Select Gender</option>
+        <option value="male">Boy</option>
+        <option value="female">Girl</option>
+      </select>
+      <button id="registerBtn" class="btn btn-primary w-100 mb-2">Register</button>
+      <p id="registerMessage" class="text-danger mt-2"></p>
+      <p class="text-center mt-2">Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById("registerBtn").addEventListener("click", async () => {
+    const username = document.getElementById("username").value
+    const password = document.getElementById("password").value
+    const age = document.getElementById("age").value
+    const gender = document.getElementById("gender").value
+
+    if(!username || !password || !age || !gender){
+        document.getElementById("registerMessage").innerText = "Please fill all fields"
+        return
+    }
+
+    try{
+        const res = await fetch("/register", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({ username, password, age, gender })
+        })
+        const data = await res.json()
+        if(data.message === "Account created successfully"){
+            alert("Account created successfully! You can now login.")
+            window.location.href = "login.html"
+        } else {
+            document.getElementById("registerMessage").innerText = data.message
+        }
+    } catch(err){
+        console.error(err)
+        document.getElementById("registerMessage").innerText = "Server error, try again"
+    }
+})
+</script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
